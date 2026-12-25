@@ -1,0 +1,21 @@
+name: smart_office_pro
+description: SMART OFFICE PRO - offline office suite
+publish_to: 'none'
+version: 0.1.0+1
+environment: {sdk: '>=3.3.0 <4.0.0'}
+dependencies:
+  flutter: {sdk: flutter}
+  flutter_localizations: {sdk: flutter}
+  archive: ^3.6.1
+  xml: ^6.5.0
+  sqflite: ^2.3.3
+  sqflite_common_ffi: ^2.3.3
+  path_provider: ^2.1.4
+  path: ^1.9.0
+  file_picker: ^13.6.3
+  pdf: ^3.11.1
+  printing: ^5.13.2
+  pdfrx: ^1.0.0
+dev_dependencies:
+  flutter_test: {sdk: flutter}
+flutter: {uses-material-design: true}

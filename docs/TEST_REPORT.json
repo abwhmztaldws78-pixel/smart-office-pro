@@ -1,0 +1,8 @@
+{
+  "docx": [
+    "SMART OFFICE PRO",
+    "مستند عربي RTL للاختبار"
+  ],
+  "xlsx_formula": "=SUM(A1:A2)",
+  "pptx_slides": 1
+}
