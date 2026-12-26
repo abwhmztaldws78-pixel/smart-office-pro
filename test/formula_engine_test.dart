@@ -1,3 +1,4 @@
+import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:smart_office_pro/core/formula_engine.dart';
 import 'package:smart_office_pro/core/ooxml.dart';
@@ -19,10 +20,29 @@ void main() {
     expect(e.eval('=2^3 + (A2 - A1) * 2'), 28);
   });
 
-  test('makeDocx creates valid zip bytes', () {
-    final bytes = makeDocx(['SMART OFFICE PRO', 'مستند عربي RTL للاختبار']);
-    expect(bytes.length, greaterThan(100));
-    expect(bytes[0], 0x50); // 'P'
-    expect(bytes[1], 0x4B); // 'K'
+  test('DOCX/XLSX/PPTX round-trip', () {
+    final docx = makeDocx(['SMART OFFICE PRO', 'مستند عربي RTL للاختبار']);
+    expect(readDocx(docx), ['SMART OFFICE PRO', 'مستند عربي RTL للاختبار']);
+
+    final xlsx = makeXlsx({'A1': '10', 'A2': '20', 'A3': '=SUM(A1:A2)', 'B1': 'مرحبا'});
+    expect(readXlsx(xlsx), {'A1': '10', 'A2': '20', 'A3': '=SUM(A1:A2)', 'B1': 'مرحبا'});
+
+    final pptx = makePptx([SlideItem(title: 'العنوان', body: 'سطر أول\nسطر ثاني')]);
+    final loadedSlides = readPptx(pptx);
+    expect(loadedSlides.length, 1);
+    expect(loadedSlides.first.title, 'العنوان');
+    expect(loadedSlides.first.body, contains('سطر أول'));
+  });
+
+  test('Sample office files parse correctly', () {
+    final docx = readDocx(File('samples/test_arabic.docx').readAsBytesSync());
+    expect(docx.join(' '), contains('SMART OFFICE PRO'));
+
+    final xlsx = readXlsx(File('samples/test_formula.xlsx').readAsBytesSync());
+    expect(xlsx['A3'], '=SUM(A1:A2)');
+
+    final pptx = readPptx(File('samples/test_slides.pptx').readAsBytesSync());
+    expect(pptx.length, 1);
+    expect(pptx.first.title, contains('SMART OFFICE PRO'));
   });
 }

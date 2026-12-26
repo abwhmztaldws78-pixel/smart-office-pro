@@ -18,7 +18,7 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Set up JDK 21
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v5
         with:
           java-version: '21'
           distribution: 'temurin'
@@ -49,22 +49,23 @@ jobs:
       - name: Prepare APK for release
         run: |
           mkdir -p dist
-          cp build/app/outputs/flutter-apk/app-release.apk dist/SMART-OFFICE-PRO-v0.1.0.apk
+          cp build/app/outputs/flutter-apk/app-release.apk dist/SMART-OFFICE-PRO-v0.2.0.apk
 
       - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
         with:
           name: SMART-OFFICE-PRO-apk
-          path: dist/SMART-OFFICE-PRO-v0.1.0.apk
+          path: dist/SMART-OFFICE-PRO-v0.2.0.apk
 
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v0.1.${{ github.run_number }}
-          name: SMART OFFICE PRO v0.1.${{ github.run_number }}
+          tag_name: v0.2.${{ github.run_number }}
+          name: SMART OFFICE PRO v0.2.${{ github.run_number }}
           body: |
-            نسخة Android APK جاهزة للتثبيت من تطبيق **SMART OFFICE PRO**.
+            نسخة Android APK تفاعلية وجاهزة للتثبيت من تطبيق **SMART OFFICE PRO**.
             - الحزمة: `com.smartoffice.pro.smart_office_pro`
+            - الأدوات المفعّلة: Smart Writer (DOCX)، Smart Sheets (XLSX + صيغ)، Smart Slides (PPTX + وضع العرض)، Smart PDF (عارض وإنشاء وطباعة ومشاركة).
             - الحد الأدنى للنظام: Android 7.0 (API 24)
             - الهدف: Android 16 (API 36)
-          files: dist/SMART-OFFICE-PRO-v0.1.0.apk
+          files: dist/SMART-OFFICE-PRO-v0.2.0.apk
